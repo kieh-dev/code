@@ -1,0 +1,95 @@
+<layout>
+
+    <!-- =========================
+    TOP RIGHT: MOVING MAP
+    ========================== -->
+    <component type="moving_map"
+               name="map"
+               x="1500"
+               y="20"
+               size="380"
+               zoom="15"
+               corner_radius="25"
+               opacity="0.85"/>
+
+    <!-- =========================
+    TOP RIGHT UNDER MAP: DISTANCE + SLOPE
+    ========================== -->
+    <composite x="1500" y="420" name="map_metrics">
+
+        <!-- Distance -->
+        <component type="text"
+                   x="0"
+                   y="0"
+                   size="18">DIST</component>
+
+        <component type="metric"
+                   x="0"
+                   y="22"
+                   metric="distance"
+                   units="km"
+                   dp="1"
+                   size="36"/>
+
+        <!-- Slope -->
+        <component type="text"
+                   x="180"
+                   y="0"
+                   size="18">SLOPE</component>
+
+        <component type="metric"
+                   x="180"
+                   y="22"
+                   metric="gradient"
+                   dp="0"
+                   size="36"/>
+
+        </composite>
+
+
+        <!-- =========================
+        BOTTOM LEFT: SPEED GAUGE (CURVED)
+        Using cairo-gauge-arc-annotated
+        ========================== -->
+        <component type="cairo-gauge-arc-annotated"
+                   name="speed_gauge"
+                   x="40"
+                   y="620"
+                   size="320"
+                   metric="speed"
+                   units="kph"
+                   start="135"
+                   length="-270"/>
+
+        <!-- Optional center speed readout (makes it clearer) -->
+        <component type="metric"
+                   x="120"
+                   y="740"
+                   metric="speed"
+                   units="kph"
+                   dp="0"
+                   size="90"
+                   align="centre"/>
+
+
+        <!-- =========================
+        BOTTOM RIGHT: SIMPLE METRICS
+        ========================== -->
+        <composite x="1150" y="780" name="bottom_metrics">
+
+            <!-- HEART RATE ONLY -->
+            <component type="text"
+                       x="0"
+                       y="0"
+                       size="18">HR</component>
+
+            <component type="metric"
+                       x="0"
+                       y="32"
+                       metric="hr"
+                       dp="0"
+                       size="42"/>
+
+            </composite>
+
+        </layout>

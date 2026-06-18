@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ride Video Workflow</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;600&display=swap');
+
+  :root {
+    --asphalt:    #1a1a1e;
+    --surface:    #242428;
+    --stripe:     #2e2e34;
+    --dim:        #5a5a6a;
+    --muted:      #8888a0;
+    --light:      #dddde8;
+    --white:      #f0f0f5;
+    --accent:     #e8a020;
+    --accent-dim: #7a520f;
+    --green:      #4caf82;
+    --code-bg:    #0f0f12;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--asphalt);
+    color: var(--light);
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  /* ── Header ── */
+  header {
+    margin-bottom: 56px;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 500px;
+  }
+
+  /* ── Road divider ── */
+  .road {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 40px 0;
+    height: 20px;
+  }
+
+  .road-line {
+    flex: 1;
+    height: 2px;
+    background: var(--stripe);
+  }
+
+  .road-dash {
+    width: 28px;
+    height: 4px;
+    background: var(--accent);
+    margin: 0 6px;
+    border-radius: 2px;
+  }
+
+  /* ── Section ── */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 20px;
+  }
+
+  /* ── Steps ── */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 0 16px;
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 20px 20px 20px 0;
+    border-left: 3px solid transparent;
+    transition: border-color 0.15s;
+  }
+
+  .step:hover {
+    border-left-color: var(--accent);
+  }
+
+  .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    text-align: center;
+    padding-top: 2px;
+    font-weight: 500;
+  }
+
+  .step-content h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .step-content p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 0;
+  }
+
+  .step-content p + p {
+    margin-top: 6px;
+  }
+
+  /* ── Code blocks ── */
+  .cmd {
+    display: block;
+    background: var(--code-bg);
+    border: 1px solid var(--stripe);
+    border-radius: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--green);
+    padding: 12px 14px;
+    margin-top: 10px;
+    white-space: pre;
+    overflow-x: auto;
+    line-height: 1.6;
+  }
+
+  .comment {
+    color: var(--dim);
+  }
+
+  /* ── Notes ── */
+  .note {
+    background: var(--stripe);
+    border-left: 3px solid var(--accent-dim);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .note strong {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ── Tools table ── */
+  .tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .tool {
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 14px 16px;
+    border: 1px solid var(--stripe);
+  }
+
+  .tool-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--white);
+    margin-bottom: 2px;
+  }
+
+  .tool-desc {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ── Footer ── */
+  footer {
+    margin-top: 56px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--dim);
+    letter-spacing: 0.08em;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Linux · Gravel Riding</div>
+  <h1>Ride Video Workflow</h1>
+  <p class="subtitle">Insta360 footage + Garmin GPX data → overlay → Kdenlive audio cleanup</p>
+</header>
+
+<!-- TOOLS -->
+<div class="section-label">Tools installed</div>
+<div class="tools">
+  <div class="tool">
+    <div class="tool-name">gopro-overlay</div>
+    <div class="tool-desc">Renders GPX data as transparent overlay video</div>
+  </div>
+  <div class="tool">
+    <div class="tool-name">Kdenlive</div>
+    <div class="tool-desc">Video editor — compositing + audio cleanup</div>
+  </div>
+  <div class="tool">
+    <div class="tool-name">ffmpeg</div>
+    <div class="tool-desc">Required by gopro-overlay under the hood</div>
+  </div>
+  <div class="tool">
+    <div class="tool-name">Garmin Connect</div>
+    <div class="tool-desc">Source of GPX export from your ride</div>
+  </div>
+</div>
+
+<div class="road">
+  <div class="road-line"></div>
+  <div class="road-dash"></div>
+  <div class="road-dash"></div>
+  <div class="road-dash"></div>
+  <div class="road-line"></div>
+</div>
+
+<!-- STEPS -->
+<div class="section-label">Workflow</div>
+<div class="steps">
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h3>Export GPX from Garmin</h3>
+      <p>Open <a href="https://connect.garmin.com" target="_blank" style="color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-dim)">connect.garmin.com</a> → find your activity → export as GPX file.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h3>Set up your ride folder</h3>
+      <p>Create a folder inside <code style="font-family:'DM Mono',monospace;font-size:12px;color:var(--green)">~/videos/</code> for this ride and drop your Insta360 video and GPX file inside it.</p>
+      <span class="cmd">mkdir ~/videos/ride_20260614
+mv your_video.mp4 your_ride.gpx ~/videos/ride_20260614/</span>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h3>Generate the transparent overlay</h3>
+      <p>Run the script from your videos folder. Edit the three variables at the top of the script first.</p>
+      <span class="cmd">cd ~/videos
+bash overlay_command.sh</span>
+      <div class="note">
+        <strong>File size:</strong> VP9/webm output is ~150–300 MB per hour of ride. A 2-hour ride = ~300–600 MB. Encoding is slow — run it overnight.
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <h3>The overlay script (reference)</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:8px">Layout XML examples: <a href="https://github.com/time4tea/gopro-dashboard-overlay/tree/main/docs/xml/examples" target="_blank" style="color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-dim)">github.com/time4tea/gopro-dashboard-overlay</a></p>
+      <span class="cmd"><span class="comment"># Edit these three lines before running</span>
+GPX="ride_20260614/ride.gpx"
+LAYOUT="your_layout.xml"
+OUTPUT="ride_20260614/overlay_output.webm"
+
+gopro-dashboard \
+  --use-gpx-only \
+  --gpx "$GPX" \
+  --generate overlay \
+  --layout-xml "$LAYOUT" \
+  --overlay-size 2720x1440 \
+  --units-speed kph \
+  --units-distance km \
+  --units-altitude meter \
+  --profile vp9 \
+  <span class="comment"># --video-time-start file-modified \   sync to file timestamp</span>
+  <span class="comment"># --video-time-start video-start-10 \  data 10s ahead of video</span>
+  <span class="comment"># --video-time-start video-start+10 \  video 10s ahead of data</span>
+  "$OUTPUT"</span>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">5</div>
+    <div class="step-content">
+      <h3>Composite in Kdenlive</h3>
+      <p>Open Kdenlive. Add two tracks:</p>
+      <p>Track 1 (bottom) → your Insta360 video<br>Track 2 (above) → the overlay .webm file</p>
+      <p>Kdenlive composites automatically since the overlay has an alpha channel. If the data doesn't line up with the video, drag the overlay clip left or right on the timeline to sync.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">6</div>
+    <div class="step-content">
+      <h3>Audio cleanup in Kdenlive</h3>
+      <p style="margin-bottom:10px">To apply any effect: click your clip on the timeline → open the <strong style="color:var(--white);font-weight:500">Effects</strong> panel (View → Effects if not visible) → search by name → double-click to apply → adjust sliders in the <strong style="color:var(--white);font-weight:500">Effect Stack</strong> panel.</p>
+
+      <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--dim);margin:14px 0 8px">Wind &amp; road noise</p>
+      <p><strong style="color:var(--white);font-weight:500">Arndn</strong> — best option, uses a neural network trained on speech noise. Search "arndn" in Effects. Default settings are usually good. If audio starts sounding metallic or underwater, you've pushed it too far — back the slider off rather than maxing it.</p>
+      <p style="margin-top:6px"><strong style="color:var(--white);font-weight:500">Noise Suppressor for Voice</strong> — worth trying if Arndn isn't enough. Both are available in current Kdenlive on Linux.</p>
+
+      <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--dim);margin:14px 0 8px">Muting curse words</p>
+      <p>Use keyframes on the <strong style="color:var(--white);font-weight:500">Gain / Volume</strong> effect to dip just the moments you want muted — cleaner than cutting the clip:</p>
+      <div class="note" style="margin-top:8px">
+        1. Apply <strong>Volume</strong> effect to your clip<br>
+        2. In Effect Stack, click the keyframe icon (diamond) on the Volume parameter<br>
+        3. Move playhead to just <em>before</em> the word → add keyframe at normal volume<br>
+        4. Move a few frames forward → drop volume to 0 → add keyframe<br>
+        5. Move a few frames past the word → bring volume back up → add keyframe<br><br>
+        This creates a smooth dip exactly where you need it, no hard cut.
+      </div>
+
+      <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--dim);margin:14px 0 8px">Other useful effects</p>
+      <p><strong style="color:var(--white);font-weight:500">Compressor</strong> — evens out volume across the whole clip<br>
+      <strong style="color:var(--white);font-weight:500">Normalize</strong> — brings overall loudness to a consistent level</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">7</div>
+    <div class="step-content">
+      <h3>Export</h3>
+      <p>File → Render → choose MP4/H.264 for a good size/quality balance. Match your source resolution: <strong style="color:var(--white);font-weight:500">2720x1440</strong>.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="road">
+  <div class="road-line"></div>
+  <div class="road-dash"></div>
+  <div class="road-dash"></div>
+  <div class="road-dash"></div>
+  <div class="road-line"></div>
+</div>
+
+<div class="section-label">Install commands (one-time)</div>
+<span class="cmd">sudo pacman -S ffmpeg kdenlive
+pip install gopro-overlay --break-system-packages</span>
+
+<footer>ride video workflow · linux · updated june 2026</footer>
+
+</body>
+</html>
