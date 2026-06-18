@@ -1,11 +1,11 @@
 <layout>
 
     <!-- =========================
-         TOP RIGHT: MOVING MAP (scaled)
+         TOP RIGHT: MOVING MAP (2.7K)
     ========================== -->
     <component type="moving_map"
                name="map"
-               x="2000"
+               x="2160"
                y="25"
                size="505"
                zoom="15"
@@ -15,7 +15,7 @@
     <!-- =========================
          UNDER MAP: DISTANCE + SLOPE
     ========================== -->
-    <composite x="2000" y="560" name="map_metrics">
+    <composite x="2160" y="560" name="map_metrics">
 
         <!-- Distance -->
         <component type="text"
@@ -72,9 +72,9 @@
 
 
     <!-- =========================
-         BOTTOM RIGHT: SIMPLE METRICS (scaled)
+         BOTTOM RIGHT: SIMPLE METRICS (2.7K)
     ========================== -->
-    <composite x="1550" y="1040" name="bottom_metrics">
+    <composite x="1710" y="1040" name="bottom_metrics">
 
         <!-- POWER -->
         <component type="text"
